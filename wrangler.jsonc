@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "garmin-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-30",
+  // Needed for OAuth Client ID Metadata Documents (fetches only public URLs).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+  },
+  // KV IDs are filled in on first deploy (automatic provisioning / Deploy to Cloudflare).
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV","id": "3bdb01a43e82456bb65b3a1e60fa9355",
+    },
+    {
+      "binding": "GARMIN_KV","id": "0bc57e4a45384382bbdbaac452e8db34",
+    },
+  ],
+  // Optional vars, set in the dashboard or here:
+  //   TIMEZONE: IANA time zone override, e.g. "Europe/Helsinki" (default: Garmin profile)
+}
